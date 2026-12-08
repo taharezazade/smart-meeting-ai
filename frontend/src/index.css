@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+:root {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(108, 153, 255, .18), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(124, 220, 202, .18), transparent 32%),
+    linear-gradient(135deg, #f8faff 0%, #eef3fa 50%, #f8f9fc 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(37, 57, 91, .09), inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+}
+
+.glass-chip {
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 18px;
+  background: rgba(255,255,255,.52);
+  backdrop-filter: blur(18px);
+}
+
+.upload-zone { border: 1.5px dashed rgba(79, 111, 175, .28); }
+.upload-zone-active {
+  border-color: oklch(var(--p));
+  background: rgba(255,255,255,.78);
+  transform: translateY(-3px) scale(1.005);
+  box-shadow: 0 25px 70px rgba(70, 105, 170, .16);
+}
+.upload-orb {
+  color: oklch(var(--p));
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(218,231,255,.65));
+  box-shadow: 0 12px 35px rgba(74, 112, 190, .16);
+  animation: float-soft 3.8s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(100deg, rgba(220,228,240,.5) 20%, rgba(255,255,255,.9) 38%, rgba(220,228,240,.5) 56%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.fade-up { animation: fade-up .55s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes shimmer { to { background-position-x: -220%; } }
+@keyframes float-soft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(75,112,190,.24); } 70% { box-shadow: 0 0 0 16px rgba(75,112,190,0); } 100% { box-shadow: 0 0 0 0 rgba(75,112,190,0); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
