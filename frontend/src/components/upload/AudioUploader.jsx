@@ -192,7 +192,7 @@ export default function AudioUploader() {
 
       {/* Analysis Settings */}
 
-      <div className="glass-panel space-y-6 p-6">
+      <div className=" space-y-6 p-6">
         <div>
           <h3 className="mb-2 flex items-center gap-2 font-bold">
             <DocumentText size={21} className="text-primary" />

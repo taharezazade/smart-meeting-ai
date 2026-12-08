@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+
 import { Notification, SearchNormal1 } from "iconsax-react";
 
 const pageTitles = {
@@ -8,7 +9,7 @@ const pageTitles = {
   "/settings": "تنظیمات",
 };
 
-export default function Navbar() {
+export default function Navbar({ onMenuClick }) {
   const { pathname } = useLocation();
 
   const title = pathname.startsWith("/meetings/")
@@ -16,24 +17,48 @@ export default function Navbar() {
     : pageTitles[pathname] || "Smart Meeting AI";
 
   return (
-    <header className="flex h-20 items-center justify-between border-b border-base-300 bg-base-100/80 px-6 backdrop-blur-xl md:px-10">
-      <div>
-        <h2 className="text-lg font-black">{title}</h2>
-        <p className="mt-1 text-xs text-base-content/50">
-          سامانه هوشمند مدیریت و تحلیل جلسات
-        </p>
+    <header className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between gap-3 border-b border-base-300 bg-base-100/85 px-4 backdrop-blur-xl sm:h-20 sm:px-6 lg:px-10">
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="باز کردن منو"
+          className="btn btn-ghost btn-square btn-sm shrink-0 lg:hidden"
+        >
+          <span className="flex w-5 flex-col gap-1">
+            <span className="h-0.5 w-full rounded-full bg-current" />
+            <span className="h-0.5 w-full rounded-full bg-current" />
+            <span className="h-0.5 w-full rounded-full bg-current" />
+          </span>
+        </button>
+
+        <div className="min-w-0">
+          <h2 className="truncate text-base font-black sm:text-lg">{title}</h2>
+
+          <p className="mt-1 hidden truncate text-xs text-base-content/50 sm:block">
+            سامانه هوشمند مدیریت و تحلیل جلسات
+          </p>
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <button className="btn btn-ghost btn-circle">
-          <SearchNormal1 size={21} />
+      <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+        <button
+          type="button"
+          aria-label="جستجو"
+          className="btn btn-ghost btn-circle btn-sm sm:btn-md"
+        >
+          <SearchNormal1 size={20} />
         </button>
 
-        <button className="btn btn-ghost btn-circle">
-          <Notification size={21} />
+        <button
+          type="button"
+          aria-label="اعلان‌ها"
+          className="btn btn-ghost btn-circle btn-sm sm:btn-md"
+        >
+          <Notification size={20} />
         </button>
 
-        <div className="grid size-10 place-items-center rounded-xl bg-primary/10 font-black text-primary">
+        <div className="grid size-9 place-items-center rounded-xl bg-primary/10 text-sm font-black text-primary sm:size-10">
           T
         </div>
       </div>

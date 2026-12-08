@@ -40,7 +40,7 @@ export default function MeetingDetails() {
 
   if (!meeting) {
     return (
-      <section className="glass-panel mx-auto max-w-3xl p-8 text-center">
+      <section className="glass-pannel mx-auto max-w-3xl p-8 text-center">
         <h2 className="text-xl font-bold">جلسه پیدا نشد.</h2>
 
         <Link to="/history" className="btn btn-primary mt-5">
@@ -52,7 +52,7 @@ export default function MeetingDetails() {
 
   return (
     <section className="mx-auto max-w-5xl space-y-6">
-      <Link to="/history" className="btn btn-ghost btn-sm">
+      <Link to="/history" className="btn btn-accent rounded-lg btn-sm">
         <ArrowRight size={18} />
         بازگشت به تاریخچه
       </Link>
