@@ -1,0 +1,54 @@
+from pydantic import BaseModel, Field, ConfigDict
+
+
+class TranscriptSegment(BaseModel):
+    """
+    A single timestamped transcript segment.
+    """
+
+    model_config = ConfigDict(
+        extra="ignore",
+    )
+
+    id: int
+
+    start: float = Field(
+        ge=0,
+    )
+
+    end: float = Field(
+        ge=0,
+    )
+
+    text: str
+
+    speaker: str | None = None
+
+
+class TranscriptResult(BaseModel):
+    """
+    Complete speech recognition result.
+    """
+
+    model_config = ConfigDict(
+        extra="ignore",
+    )
+
+    language: str
+
+    language_probability: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+    )
+
+    duration: float | None = Field(
+        default=None,
+        ge=0,
+    )
+
+    text: str
+
+    segments: list[TranscriptSegment] = Field(
+        default_factory=list,
+    )
