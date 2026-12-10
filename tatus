@@ -1,0 +1,15 @@
+[33mcommit 3290450e8960dd8ca5aea9b59c1f8a0eed73abb2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author:     Taha Rezazade <taha.rezazade2000@gmail.com>
+AuthorDate: Thu Dec 10 05:07:16 2026 +0330
+Commit:     Taha Rezazade <taha.rezazade2000@gmail.com>
+CommitDate: Thu Dec 10 05:07:16 2026 +0330
+
+    feat(asr): integrate Faster-Whisper transcription engine
+
+[33mcommit 7fe843a52c21c46c3251056415ca52388f54d1ff[m
+Author:     Taha Rezazade <taha.rezazade2000@gmail.com>
+AuthorDate: Thu Dec 10 05:07:05 2026 +0330
+Commit:     Taha Rezazade <taha.rezazade2000@gmail.com>
+CommitDate: Thu Dec 10 05:07:05 2026 +0330
+
+    feat(audio): implement audio processing pipeline
