@@ -1,0 +1,13 @@
+[package]
+name = "smart-meeting-ai"
+version = "0.3.0"
+description = "Smart Meeting AI desktop application"
+authors = ["Smart Meeting AI"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"

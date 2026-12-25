@@ -1,7 +1,6 @@
 from pathlib import Path
 from threading import Lock
 
-from faster_whisper import WhisperModel
 
 from src.asr.base import BaseASREngine
 from src.config.settings import get_settings
@@ -21,12 +20,12 @@ class FasterWhisperEngine(BaseASREngine):
 
         self.settings = get_settings()
 
-        self._model: WhisperModel | None = None
+        self._model = None
 
         self._model_lock = Lock()
         self._inference_lock = Lock()
 
-    def _load_model(self) -> WhisperModel:
+    def _load_model(self):
         """
         Load Whisper model only when required.
         """
@@ -40,6 +39,7 @@ class FasterWhisperEngine(BaseASREngine):
                 return self._model
 
             try:
+                from faster_whisper import WhisperModel
 
                 self._model = WhisperModel(
                     model_size_or_path=self.settings.whisper_model,

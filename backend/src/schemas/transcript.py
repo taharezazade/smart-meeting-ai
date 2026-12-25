@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 
 
 class TranscriptSegment(BaseModel):
@@ -23,6 +23,12 @@ class TranscriptSegment(BaseModel):
     text: str
 
     speaker: str | None = None
+
+    @model_validator(mode="after")
+    def validate_time_range(self):
+        if self.end < self.start:
+            raise ValueError("زمان پایان بخش نمی‌تواند قبل از زمان شروع باشد.")
+        return self
 
 
 class TranscriptResult(BaseModel):

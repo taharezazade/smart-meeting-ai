@@ -102,6 +102,7 @@ class Settings(BaseSettings):
     # Logging
     log_level: str = "INFO"
     log_file: Path = Path("logs/app.log")
+    pdf_font_path: Path | None = None
 
     @property
     def max_upload_size_bytes(self) -> int:

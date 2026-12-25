@@ -10,13 +10,13 @@ venv/
 .coverage
 htmlcov/
 
-# Secrets and local data
+# Secrets and runtime data
 .env
 .env.*
 !.env.example
-backend/storage/**/*
+backend/storage/**
 !backend/storage/**/.gitkeep
-backend/logs/**/*
+backend/logs/**
 !backend/logs/**/.gitkeep
 
 # Node
@@ -27,11 +27,21 @@ frontend/.env
 frontend/.env.*
 !frontend/.env.example
 
+# Desktop/mobile build artifacts
+src-tauri/target/
+android/.gradle/
+android/app/build/
+
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Fonts
-*/fonts
+# Python environments
+.venv/
+venv/
+.env/
+.venv-*/
+__pycache__/
+*.py[cod]

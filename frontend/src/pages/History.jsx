@@ -80,8 +80,8 @@ export default function History() {
                 {new Date(meeting.created_at).toLocaleDateString("fa-IR")}
               </div>
 
-              <span className="badge badge-success badge-outline">
-                دریافت شده
+              <span className={`badge badge-outline ${meeting.status === "failed" ? "badge-error" : meeting.status === "completed" ? "badge-success" : "badge-warning"}`}>
+                {{ uploaded: "دریافت‌شده", queued: "در صف", processing: "در حال پردازش", completed: "تکمیل‌شده", failed: "ناموفق" }[meeting.status] || meeting.status}
               </span>
             </Link>
           ))}

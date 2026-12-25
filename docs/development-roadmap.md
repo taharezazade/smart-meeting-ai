@@ -1,10 +1,21 @@
 # Development roadmap
 
-1. Foundation and settings
-2. Audio ingestion, conversion, VAD and chunking
-3. Faster-Whisper transcription and timestamp alignment
-4. Persian/English normalization
-5. Provider-based LLM extraction and validation retries
-6. Exporters and API jobs
-7. React UI and synchronized audio transcript
-8. Tests, observability and deployment hardening
+- [x] Persist meeting metadata/results in SQLite.
+- [x] Queue uploaded recordings for background processing.
+- [x] Connect FFmpeg conversion and optional normalization to ASR.
+- [x] Connect Persian transcript normalization/correction.
+- [x] Add offline extractive summary, topic, decision and action-phrase extraction.
+- [x] Add TXT, JSON, SRT, VTT and DOCX exports.
+- [x] Implement PDF export with configurable TTF font and Arabic shaping dependencies.
+- [x] Add transcript editing and meeting management API endpoints.
+- [x] Add restart recovery semantics for interrupted jobs (automatic resume/durable queue still pending).
+- [ ] Add speaker diarization.
+- [x] Add a real-ASR WER/CER evaluation harness.
+- [ ] Build a human-verified Persian/mixed-language golden corpus and tune correction.
+- [ ] Validate PDF Persian RTL output using an installed TTF font and shaping dependencies.
+- [ ] Complete frontend lint/build and end-to-end testing (npm install unavailable in current environment).
+- [x] Add Tauri 2 desktop and PyInstaller sidecar scaffolding.
+- [ ] Build and validate a Windows installer on Windows.
+- [x] Define Capacitor Android client architecture and configurable backend URL.
+- [ ] Build and validate APK on a physical Android device.
+- [ ] Implement and benchmark optional on-device ASR runtime.

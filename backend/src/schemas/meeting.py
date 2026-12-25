@@ -25,7 +25,7 @@ class MeetingSummary(BaseModel):
     language: str
     status: MeetingStatus
 
-    progress: int = 0
+    progress: int = Field(default=0, ge=0, le=100)
 
     created_at: datetime
 
@@ -36,6 +36,11 @@ class MeetingDetail(MeetingSummary):
     glossary: str = ""
 
     transcript: TranscriptResult | None = None
+    summary: str | None = None
+    key_topics: list[str] = Field(default_factory=list)
+    decisions: list[str] = Field(default_factory=list)
+    action_items: list[dict] = Field(default_factory=list)
+    keywords: list[str] = Field(default_factory=list)
 
     error: str | None = None
 
@@ -51,7 +56,7 @@ class MeetingStatusResponse(BaseModel):
     meeting_id: str
 
     status: MeetingStatus
-    progress: int
+    progress: int = Field(ge=0, le=100)
 
     message: str
 
