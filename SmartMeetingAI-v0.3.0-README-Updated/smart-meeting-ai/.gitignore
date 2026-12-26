@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and runtime data
+.env
+.env.*
+!.env.example
+backend/storage/**
+!backend/storage/**/.gitkeep
+backend/logs/**
+!backend/logs/**/.gitkeep
+
+# Node
+node_modules/
+dist/
+.vite/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Desktop/mobile build artifacts
+src-tauri/target/
+android/.gradle/
+android/app/build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,47 +1,142 @@
+# ==========================================
 # Python
+# ==========================================
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
-.venv/
-venv/
+.eggs/
+wheels/
+build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
 
-# Secrets and runtime data
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.venv-*/
+venv-*/
+
+# ==========================================
+# Secrets & Environment Variables
+# ==========================================
 .env
 .env.*
 !.env.example
+!.env.*.example
+
+# ==========================================
+# Backend Runtime Data
+# ==========================================
 backend/storage/**
+!backend/storage/**/
 !backend/storage/**/.gitkeep
+
 backend/logs/**
+!backend/logs/**/
 !backend/logs/**/.gitkeep
 
-# Node
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# Node.js / Frontend
+# ==========================================
 node_modules/
 dist/
 .vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+!frontend/.env.*.example
 
-# Desktop/mobile build artifacts
+# ==========================================
+# Desktop - Tauri
+# ==========================================
 src-tauri/target/
-android/.gradle/
-android/app/build/
+src-tauri/gen/
+*.msi
+*.exe
+*.app
+*.dmg
 
-# Editors / OS
+# ==========================================
+# Android / Capacitor
+# ==========================================
+android/.gradle/
+android/.idea/
+android/app/build/
+android/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# ==========================================
+# AI Models & Large Binary Files
+# ==========================================
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.gguf
+*.model
+
+# ==========================================
+# Logs & Temporary Files
+# ==========================================
+*.log
+tmp/
+temp/
+.cache/
+.cache-*/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==========================================
+# Editors & IDEs
+# ==========================================
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
+*.code-workspace
 
-# Python environments
-.venv/
-venv/
-.env/
-.venv-*/
-__pycache__/
-*.py[cod]
+# ==========================================
+# Operating Systems
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Test & Development Files
+# ==========================================
+.prof
+.profraw
+.pyre/
+.pyright/
+
